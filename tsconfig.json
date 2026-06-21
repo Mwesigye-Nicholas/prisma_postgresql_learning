@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2023",
+    "strict": true,
+    "types": ["node"],
+    "esModuleInterop": true,
+    "ignoreDeprecations": "6.0",
+    "allowImportingTsExtensions": true,  // ← Allows importing .ts files
+    "noEmit": true,                      // ← Don't output .js files
+   
+  },
+   "include": ["*.ts"],
+  "exclude": ["node_modules"]
+}

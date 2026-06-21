@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+//creating a schema.
+
+//! one to many relatioship where One author can have many posts.
+model User {
+  id             String          @id @default(uuid())
+  name           String
+  age            Int
+  email          String          @unique
+  role           Role            @default(BASIC)
+  writtenPosts   Post[]          @relation("WrittenPosts")
+  favoritePosts  Post[]          @relation("FavoritePosts")
+  userPreference UserPreference? @relation(fields: [userPreferenceId], references: [id])
+  userPreferenceId String? @unique
+
+  @@unique([age, name])
+}
+
+//!One to One relationShip.
+model UserPreference {
+  id           String  @id @default(uuid())
+  emailUpdates Boolean
+  user User?
+}
+
+model Post {
+  id            Int        @id @default(autoincrement())
+  title         String
+  averageRating Float
+  createdAt     DateTime
+  updatedAt     DateTime
+  author        User       @relation("WrittenPosts", fields: [authorId], references: [id])
+  authorId      String
+  favoritedBy   User?      @relation("FavoritePosts", fields: [favoritedId], references: [id])
+  favoritedId   String?
+  categories    Category[]
+}
+
+//! many to many relatioship.
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  posts Post[]
+}
+
+enum Role {
+  BASIC
+  ADMIN
+}
